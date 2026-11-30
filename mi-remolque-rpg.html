@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger Quest Trailer | Comida & Blog RPG</title>
+  <link rel="stylesheet" href="Estilos.css">
+  <link rel="stylesheet" href="Estilos.css">
+</head>
+<body>
+
+  <!-- Navegación -->
+  <header class="header">
+    <a href="#inicio" class="logo">🚐 Burger Quest</a>
+    <button id="menu-btn" class="menu-toggle" aria-label="Abrir menú">☰</button>
+    <nav id="nav-links" class="nav-links">
+      <a href="#inicio">Radar & Inicio</a>
+      <a href="#menu">Menú RPG</a>
+      <a href="#blog">Bitácora (Blog)</a>
+      <a href="#contacto">Redes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <!-- Perfil RPG del Cliente -->
+    <div class="rpg-hud">
+      <div class="avatar-box">
+        <div id="rpg-avatar" class="avatar-icon" onclick="RPGSystem.changeAvatar()" title="Cambiar Avatar">🧑‍🍳</div>
+        <div id="rpg-info"></div>
+      </div>
+      <div style="width: 100%; max-width: 250px;">
+        <div class="xp-bar-container">
+          <div id="rpg-xp-bar" class="xp-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección Inicio & Radar del Remolque -->
+    <section id="inicio">
+      <h2>📡 Radar del Remolque en Vivo</h2>
+      <div class="radar-card">
+        <div id="radar-display"></div>
+        <div class="search-location">
+          <input type="text" id="radar-search" placeholder="Busca tu barrio o parque (ej. Centro)...">
+        </div>
+        <p id="radar-feedback" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
+      </div>
+    </section>
+    
+<!-- Sección Rangos RPG -->
+  <section id="rangos">
+    <h2> Rangos de Aventurero</h2>
+    <p>Acumula XP con cada pedido y reclama recompensas mostrando tu nivel en el remolque:</p>
+    <div class="grid">
+      <div class="card">
+        <h3> Nivel 1: Novato Hambriento</h3>
+        <p><strong>0 - 99 XP</strong></p>
+        <p>Acceso al menú base y seguimiento del radar en vivo.</p>
+      </div>
+      <div class="card">
+        <h3> Nivel 2: Cazador de Sabor</h3>
+        <p><strong>100 - 299 XP</strong></p>
+        <p>Recompensa: Adición de salsa especial o bebida gratis en tu misión.</p>
+      </div>
+      <div class="card">
+        <h3> Nivel 3: Leyenda del Remolque</h3>
+        <p><strong>300+ XP</strong></p>
+        <p>Recompensa: Porción de papas críticas gratis y prioridad en pedidos.</p>
+      </div>
+    </div>
+  </section>
+
+    <!-- Sección Menú -->
+    <section id="menu">
+      <h2>🍔 Menú de Misiones (Platos)</h2>
+      <div class="menu-filtros" style="margin-bottom: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">    <button type="button" class="btn-filtro active" data-categoria="todos">Todos</button>    <button type="button" class="btn-filtro" data-categoria="hamburguesas"> Hamburguesas</button>    <button type="button" class="btn-filtro" data-categoria="acompanamientos"> Papas & Extras</button>    <button type="button" class="btn-filtro" data-categoria="perros"> Perros</button>  </div>
+      <div id="menu-grid" class="grid"></div>
+    </section>
+
+    <!-- Sección Blog Personal -->
+    <section id="blog">
+      <h2>📜 Bitácora del Remolque (Blog)</h2>
+      <div id="blog-grid" class="grid"></div>
+    </section>
+
+  </main>
+
+    <!-- Modal del Carrito de Pedidos -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="CartSystem.closeModal()">✖</button>
+      <h2>🛒 Tu Pedido RPG</h2>
+      <div id="cart-items" style="margin: 1rem 0;"></div>
+      <div id="cart-summary" style="border-top: 1px solid #333; padding-top: 0.8rem; margin-bottom: 1rem;"></div>
+      <button id="send-order-btn" class="btn btn-primary" style="width: 100%;" onclick="CartSystem.checkout()">
+        💬 Enviar Pedido por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer y Redes -->
+  <footer id="contacto" class="footer">
+    <h3>Síguenos en nuestra ruta</h3>
+    <div class="social-links">
+      <a id="link-ig" href="#" target="_blank" class="btn btn-outline">📸 Instagram</a>
+      <a id="link-fb" href="#" target="_blank" class="btn btn-outline">📘 Facebook</a>
+    </div>
+    <p><small>© 2026 Burger Quest Trailer - Todos los derechos reservados.</small></p>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+     <!-- Botón Flotante del Carrito -->
+  <button id="cart-btn" class="whatsapp-float" onclick="CartSystem.openModal()">
+    🛒 Pedido (<span id="cart-count">0</span>)
+  </button>
+
+  
+  <!-- Scripts Modulares -->
+  <script src="datos.js="></script>
+  <script src=".app.js="></script>
+</body>
+</html>

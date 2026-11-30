@@ -1,0 +1,436 @@
+:root {
+  /* Paleta Street Food & RPG */
+  --bg-dark: #141418;
+  --bg-card: #1e1e26;
+  --bg-card-hover: #282834;
+  --primary: #ff5722;       /* Naranja fuego */
+  --primary-hover: #e64a19;
+  --accent-gold: #ffc107;   /* Dorado RPG / XP */
+  --status-online: #00e676; /* Verde radar activo */
+  --status-offline: #ff1744;
+  
+  /* Textos */
+  --text-main: #f5f5f7;
+  --text-muted: #a0a0b0;
+  
+  /* Tipografía del sistema (100% Offline) */
+  --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Espaciados y bordes */
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --transition: all 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px; /* Evita que el header fijo tape los títulos al navegar */
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding-bottom: 90px;
+  overflow-x: hidden; /* Evita desbordamientos horizontales en móvil */
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Header & Navegación */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(20, 20, 24, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #2d2d3a;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-links {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--bg-card);
+  padding: 1rem;
+  border-bottom: 1px solid #2d2d3a;
+  box-shadow: var(--shadow);
+}
+
+.nav-links.active { display: flex; }
+.nav-links a { 
+  padding: 0.75rem 0; 
+  font-weight: 600; 
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--accent-gold); }
+
+.menu-toggle {
+  background: none;
+  border: 1px solid #3f3f4e;
+  color: var(--text-main);
+  font-size: 1.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+section { margin-bottom: 3rem; }
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Panel RPG del Jugador (Cliente) */
+.rpg-hud {
+  background: linear-gradient(135deg, #23232f, #181820);
+  border: 2px solid var(--accent-gold);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.avatar-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar-icon {
+  font-size: 2.5rem;
+  background: var(--bg-dark);
+  padding: 0.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  cursor: pointer;
+  user-select: none; /* Evita seleccionar el emoji como texto al hacer clic rápido */
+  transition: transform 0.2s ease;
+}
+
+.avatar-icon:active { transform: scale(0.92); }
+
+.xp-bar-container {
+  width: 100%;
+  max-width: 250px;
+  background: #111;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 0.4rem;
+  border: 1px solid #2d2d3a;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* Radar del Remolque */
+.radar-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border-left: 5px solid var(--status-online);
+  box-shadow: var(--shadow);
+}
+
+.radar-card.offline {
+  border-left-color: var(--status-offline);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  background: rgba(0, 230, 118, 0.15);
+  color: var(--status-online);
+  margin-bottom: 0.8rem;
+}
+
+.status-badge.offline {
+  background: rgba(255, 23, 68, 0.15);
+  color: var(--status-offline);
+}
+
+.search-location {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.search-location input {
+  flex: 1;
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #3f3f4e;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.search-location input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+
+/* Grid de Menú y Blog */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+}
+
+.card:hover { 
+  transform: translateY(-4px); 
+  background: var(--bg-card-hover); 
+  border-color: #3f3f4e;
+}
+
+.card-img {
+  width: 100%;
+  height: 160px;
+  background: #2a2a36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  user-select: none;
+}
+
+.card-body {
+  padding: 1.2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.price {
+  font-weight: 800;
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+  white-space: nowrap; /* Evita que el precio se parta en dos líneas */
+}
+
+.xp-tag {
+  font-size: 0.75rem;
+  background: rgba(255, 193, 7, 0.15);
+  color: var(--accent-gold);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-outline { border: 1px solid var(--accent-gold); color: var(--accent-gold); background: transparent; }
+.btn-outline:hover { background: rgba(255, 193, 7, 0.1); }
+
+/* Modales (Blog y Carrito) */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  padding: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  background: var(--bg-card);
+  border: 1px solid #3f3f4e;
+  max-width: 550px;
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+}
+
+.close-modal:hover { color: var(--text-main); }
+
+/* Footer y Botón Flotante del Carrito */
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 1px solid #2d2d3a;
+  color: var(--text-muted);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25d366;
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.9rem 1.3rem;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  z-index: 150;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+  background: #20bd5a;
+}
+
+/* Escritorio */
+@media (min-width: 768px) {
+  .menu-toggle { display: none; }
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    width: auto;
+    background: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    gap: 1.5rem;
+  }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Notificación Flotante RPG (Toast) */
+.rpg-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--bg-card);
+  border: 2px solid var(--accent-gold);
+  color: var(--text-main);
+  padding: 0.85rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  text-align: center;
+  max-width: 90%;
+}
+
+.rpg-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
